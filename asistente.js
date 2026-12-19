@@ -33,7 +33,7 @@
   // Eventos especiales. reemplaza: ocupa el lugar del culto fijo de esa hora. reg: texto del botón Regístrate de la página
   var EVENTOS = [
     { f: "2026-12-06", h: 12, m: 0, dur: 90, n: "Culto dominical con Santa Cena", txt: "Celebramos juntos la Santa Cena del Señor. ¡Ven con tu familia!", reemplaza: true },
-    { f: "2026-12-20", h: 13, m: 30, dur: 120, n: "Mi Mejor Regalo · Especial de Navidad", txt: "Especial de Navidad de CDA Casa del Alfarero. ¡Te esperamos con toda tu familia! La entrada es gratis; regístrate para saber cuántos vienen.", reg: "Mi Mejor Regalo" }
+    { f: "2026-12-27", h: 13, m: 30, dur: 120, n: "Mi Mejor Regalo · Especial de Navidad", txt: "Nueva fecha: lamentablemente se pospuso del 20 al domingo 27 de diciembre porque estamos remodelando el templo. ¡Te esperamos con toda tu familia! La entrada es gratis; si ya te registraste, tu registro sigue en pie.", reg: "Mi Mejor Regalo" }
   ];
 
   var DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
