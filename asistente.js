@@ -38,6 +38,11 @@
     { f: "2026-12-27", h: 13, m: 30, dur: 120, n: "Mi Mejor Regalo · Especial de Navidad", txt: "Nueva fecha: lamentablemente se pospuso del 20 al domingo 27 de diciembre porque estamos remodelando el templo. ¡Te esperamos con toda tu familia! La entrada es gratis; si ya te registraste, tu registro sigue en pie.", reg: "Mi Mejor Regalo" }
   ];
 
+  // Días sin reuniones fijas (feriados). aviso: lo que se dice ese día
+  var SIN_FIJO = {
+    "2026-12-24": "Por Nochebuena no hay actividades en la iglesia: se suspende la oración de las 5:00 am.",
+    "2026-12-25": "Por Navidad no hay actividades en la iglesia: se suspenden las citas con el pastor."
+  };
   var DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
   var MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
 
@@ -60,7 +65,7 @@
   function fechaLarga(f) { return DIAS[f.getUTCDay()] + " " + f.getUTCDate() + " de " + MESES[f.getUTCMonth()]; }
   function itemsDelDia(f) {
     var k = ymd(f), ev = EVENTOS.filter(function (e) { return e.f === k; });
-    var fijos = FIJOS.filter(function (r) {
+    var fijos = SIN_FIJO[k] ? [] : FIJOS.filter(function (r) {
       return r.d === f.getUTCDay() && !ev.some(function (e) { return e.reemplaza && e.h === r.h && e.m === r.m; });
     });
     return fijos.concat(ev).sort(function (a, b) { return (a.h * 60 + a.m) - (b.h * 60 + b.m); });
@@ -131,6 +136,7 @@
   }
   function rDia(f, etiqueta) {
     var it = itemsDelDia(f);
+    if (SIN_FIJO[ymd(f)] && !it.length) return { h: (etiqueta ? etiqueta.charAt(0).toUpperCase() + etiqueta.slice(1) + " (" + fechaLarga(f) + "): " : "El " + fechaLarga(f) + ": ") + SIN_FIJO[ymd(f)] + " ¡Feliz Navidad!", a: [A.calendario] };
     if (!it.length) return { h: "El " + DIAS[f.getUTCDay()] + " no tenemos reunión fija en la iglesia. Estos son nuestros horarios:" + LISTA_HORARIOS, a: [A.calendario] };
     var h = (etiqueta ? etiqueta.charAt(0).toUpperCase() + etiqueta.slice(1) + " (" + fechaLarga(f) + ")" : "El " + DIAS[f.getUTCDay()]) + " tenemos:<ul>" +
       it.map(function (r) { return "<li><b>" + hora(r.h, r.m) + "</b>: " + r.n + "</li>"; }).join("") + "</ul>";
@@ -140,7 +146,7 @@
   function rEventos() {
     var ev = eventosFuturos();
     if (!ev.length) return { h: "Por ahora no hay eventos especiales anunciados. Te esperamos en nuestras reuniones de siempre:" + LISTA_HORARIOS, a: [A.calendario, A.ig] };
-    var h = "Estos son los próximos eventos especiales:<ul>" + ev.map(function (e) {
+    var h = (ymd(ahoraOrlando().fecha) <= "2026-12-25" ? "<b>Ojo:</b> el 24 y 25 de diciembre (Nochebuena y Navidad) no hay actividades en la iglesia.<br>" : "") + "Estos son los próximos eventos especiales:<ul>" + ev.map(function (e) {
       var f = new Date(e.f + "T00:00:00Z");
       return "<li><b>" + e.n + "</b><br>" + fechaLarga(f) + ", " + hora(e.h, e.m) + ". " + e.txt + "</li>";
     }).join("") + "</ul>";
@@ -199,7 +205,7 @@
     { id: "cita", chip: "Cita con el pastor", k: { cita: 3, consejeria: 3, consejo: 3, aconsejar: 3, "hablar con el pastor": 4, "con el pastor": 2, reunirme: 3, consulta: 2, agendar: 3, appointment: 3, matrimonio: 2, consejero: 3 },
       r: function () {
         return { h: "Puedes agendar una cita de <b>30 minutos</b> con el Obispo Octavio Guillén, en el templo o por video (Google Meet). Horarios (hora de Orlando):<ul>" +
-          "<li><b>Martes</b>: 9:00 am a 12:00 pm y 6:00 a 8:00 pm</li><li><b>Miércoles</b>: 6:00 a 7:00 pm</li><li><b>Viernes</b>: 6:00 a 8:00 pm</li></ul>La confirmación y el enlace de Meet te llegan a tu correo.", a: [A.cita] };
+          "<li><b>Martes</b>: 9:00 am a 12:00 pm y 6:00 a 8:00 pm</li><li><b>Miércoles</b>: 6:00 a 7:00 pm</li><li><b>Viernes</b>: 6:00 a 8:00 pm</li></ul>La confirmación y el enlace de Meet te llegan a tu correo." + (ymd(ahoraOrlando().fecha) <= "2026-12-25" ? "<br><b>Ojo:</b> el viernes 25 de diciembre no hay citas por Navidad." : ""), a: [A.cita] };
       } },
     { id: "pastores", k: { pastor: 2.5, pastora: 3, pastores: 3, obispo: 3, octavio: 3, andrea: 3, guillen: 3, orellana: 3, lider: 1, quien: 1, dirige: 2 },
       r: function () { return { h: "Nuestros pastores son el <b>Obispo Octavio Guillén</b>, pastor principal, y la <b>Pastora Andrea Orellana</b>, pastora ejecutiva y directora del Instituto Bíblico. Si quieres hablar con el pastor, puedes agendar una cita.", a: [A.cita] }; } },
