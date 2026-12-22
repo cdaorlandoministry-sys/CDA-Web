@@ -1,4 +1,4 @@
-/* Asistente CDA: responde preguntas al instante con información oficial de CDA Casa del Alfarero.
+/* Bernabé, el asistente virtual de CDA: responde preguntas al instante con información oficial de CDA Casa del Alfarero.
    Gratis y sin servidor: todo corre en el navegador con respuestas preparadas.
    El MISMO archivo va en la web (cdaministry.org) y en la app (app.cdaministry.org).
    Configuración (antes de cargar este archivo):
@@ -21,6 +21,8 @@
   var ZEFFY = "https://www.zeffy.com/es-US/donation-form/diezmos-y-ofrendas-cda";
   var CITA = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ3XdiZ4Gpck4za2HxzRnJJLzhEE5i2UcFqQXtQ54cqjdw5QikseNaf2wcPoY4D20Ffa-9sT3aAE";
   var CTS = "ctscdaorlando@gmail.com";
+  var APPSTORE = "https://apps.apple.com/app/cda-casa-del-alfarero/id6843484651";
+  var NOMBRE = "Bernabé"; // Hechos 4:36: "hijo de consolación", el que recibía y animaba a los nuevos
 
   // Reuniones fijas (hora de Orlando). d: 0 = domingo
   var FIJOS = [
@@ -151,7 +153,7 @@
   // k: palabras clave (con su peso). Frases con espacio valen si aparecen completas.
   var TEMAS = [
     { id: "saludo", chip: null, k: { hola: 3, buenas: 3, "buenos dias": 3, "buenas tardes": 3, "buenas noches": 3, bendicion: 2, saludo: 2, hey: 2, hi: 2, hello: 2, dios: 0.5, paz: 1 },
-      r: function () { return { h: "¡Hola! Bendiciones 🙌 ¿En qué te puedo ayudar? Toca un tema o escribe tu pregunta.", chips: true }; } },
+      r: function () { return { h: "¡Hola! Bendiciones 🙌 Soy " + NOMBRE + ". ¿En qué te puedo ayudar? Toca un tema o escribe tu pregunta.", chips: true }; } },
     { id: "gracias", k: { gracia: 3, amen: 3, bendiga: 2, perfecto: 2, excelente: 2, ok: 1, listo: 1, chevere: 2, genial: 2 },
       r: function () { return { h: "¡Amén! Gracias a ti. Si tienes otra pregunta, aquí estoy. ¡Dios te bendiga!" }; } },
     { id: "proximo", chip: "¿Cuándo es la próxima reunión?", k: { proximo: 3, proxima: 3, siguiente: 3, "esta semana": 3, ahorita: 2, ahora: 1.5 },
@@ -223,11 +225,29 @@
       r: function () { return { h: "Somos <b>CDA Casa del Alfarero</b>, una iglesia hispana de la <b>Iglesia de Dios</b>, Región Sureste Hispana, con más de diez años en Orlando. Somos una familia de muchas naciones. Nuestro lema: <i>“Transformados en las manos del Alfarero”</i> (Proyecto Vasijas Nuevas), inspirado en Jeremías 18:3-4.", a: [A.visita] }; } },
     { id: "pastoral", k: { bautismo: 3, bautizar: 3, bautizarme: 3, bautizo: 3, boda: 3, casarme: 3, casar: 2, membresia: 3, miembro: 2.5, presentacion: 2, "presentar a mi": 3, funeral: 3, dedicar: 2, consejeria: 1 },
       r: function () { return { h: "Para eso lo mejor es hablar directamente con el pastor. Agenda una cita y él te orienta sobre los pasos. Si quieres ser miembro, también puedes llenar tu perfil en la app.", a: [A.cita, A.perfil, A.llamar] }; } },
+    { id: "bot", k: { "quien eres": 4, "como te llamas": 4, "tu nombre": 3, bernabe: 4, asistente: 2, robot: 3, "eres humano": 4, "eres real": 4, "eres una persona": 4, ia: 2, "inteligencia artificial": 4, chatbot: 3 },
+      r: function () { return { h: "Me llamo <b>" + NOMBRE + "</b> 😊 Soy el asistente virtual de CDA Casa del Alfarero. Mi nombre viene de Bernabé, “hijo de consolación” (Hechos 4:36), el que recibía y animaba a los nuevos en la iglesia. No soy una persona: respondo con la información pública de CDA. Si necesitas a alguien del equipo, te pongo en contacto.", a: [A.preguntar, A.llamar], chips: true }; } },
+    { id: "adios", k: { adios: 3, chao: 3, bye: 3, "hasta luego": 4, "nos vemos": 4, "buenas noches": 1 },
+      r: function () { return { h: "¡Dios te bendiga! Aquí estaré cuando me necesites. Te esperamos el <b>domingo a las 12:00 pm</b> 🙌" }; } },
+    { id: "jesus", chip: "Quiero conocer a Jesús", k: { jesus: 3, cristo: 3, salvacion: 4, salvo: 3, "conocer a jesus": 5, "aceptar a cristo": 5, convertirme: 4, "nacer de nuevo": 4, perdon: 3, pecado: 3, "como ser cristiano": 5, fe: 1.5, creer: 2, "empezar de nuevo": 4 },
+      r: function () { return { h: "¡Qué alegría que quieras conocer a Jesús! Él te ama y quiere darte vida nueva. La Biblia dice: <i>“Que si confesares con tu boca que Jesús es el Señor, y creyeres en tu corazón que Dios le levantó de los muertos, serás salvo.”</i> (Romanos 10:9, RVR1960).<br>Puedes hablar con Él ahora mismo en oración, con tus propias palabras. Y nos encantaría acompañarte: ven el domingo a las 12:00 pm o habla con el pastor.", a: [A.cita, A.orar, A.visita] }; } },
+    { id: "pilares", k: { pilare: 4, pilar: 3, vision: 3, mision: 3, "hechos 2": 4, celebracion: 2, educacion: 3, consagracion: 4, ayuno: 3, ayunar: 3, retiro: 4, retiros: 4, vigilia: 3, "de casa en casa": 4 },
+      r: function () { return { h: "Queremos ser una iglesia viva toda la semana, no solo el domingo. Como la iglesia de Hechos 2, organizamos nuestra vida en <b>cuatro pilares</b>:<ul><li><b>Celebración</b>: el culto del domingo y los cultos de ministerios, con alabanza y danza.</li><li><b>Educación</b>: el Instituto Bíblico los lunes y los estudios bíblicos.</li><li><b>Evangelismo</b>: CDA Groups, CDA en los Hogares y eventos para alcanzar a la comunidad.</li><li><b>Consagración</b>: vida de oración y ayuno congregacional, y retiros espirituales tres veces al año.</li></ul>", a: [A.calendario] }; } },
+    { id: "grupos", k: { "cda groups": 5, "cda en los hogares": 5, hogares: 4, hogar: 2, "grupo pequeno": 5, "grupos pequenos": 5, celula: 4, celulas: 4, "grupo en casa": 5 },
+      r: function () { return { h: "<b>CDA Groups</b> y <b>CDA en los Hogares</b> son grupos pequeños que se reúnen de casa en casa para crecer juntos y alcanzar a nuestra comunidad. Para unirte, llena tu perfil y marca “Unirme a un grupo CDA en los Hogares”: te contactamos.", a: [A.perfil, A.llamar] }; } },
+    { id: "recibo", k: { recibo: 4, recibos: 4, impuesto: 4, impuestos: 4, taxes: 4, tax: 3, deducible: 4, deducir: 4, "comprobante": 4, "estado de cuenta": 3, "501": 3 },
+      r: function () { return { h: "Si ofrendas en línea con tarjeta (Zeffy), te llega un recibo a tu correo al instante. Para un resumen de tus ofrendas por otros medios, escríbenos o llámanos y la oficina te ayuda.", a: [A.correo, A.llamar] }; } },
+    { id: "ayuda", k: { "ayuda economica": 5, comida: 4, alimento: 4, alimentos: 4, renta: 4, despensa: 4, ropa: 3, necesidad: 3, "no tengo trabajo": 5, desempleado: 4, crisis: 3, emergencia: 3, albergue: 4 },
+      r: function () { return { h: "Lamentamos que estés pasando por un momento difícil. Escríbenos o llámanos al <b>" + TEL + "</b> y el equipo pastoral te orienta. También podemos orar por ti.", a: [A.llamar, A.texto, A.orar] }; } },
+    { id: "privacidad", k: { privacidad: 4, privado: 3, datos: 2.5, "mis datos": 4, seguro: 1.5, seguridad: 2, borrar: 3, eliminar: 3, "quien ve": 4, anuncios: 3, rastreo: 3 },
+      r: function () { return { h: "Tus datos están cuidados: la app no tiene anuncios ni rastreo, y no hay que crear cuenta. Tu perfil se guarda en tu teléfono y se envía solo a la oficina de CDA. Si quieres que borremos tus datos, escríbenos a <b>" + CORREO + "</b>.", a: [{ t: "Política de privacidad", href: "https://cdaministry.org/privacidad/" }, A.correo] }; } },
+    { id: "recuperar", k: { recuperar: 4, "se borro": 5, "se me borro": 5, perdi: 3, "perdi mi perfil": 5, codigo: 2.5, "otro telefono": 4, "telefono nuevo": 4, "cambie de telefono": 5 },
+      r: function () { return { h: "Si tu perfil se borró o cambiaste de teléfono, entra a <b>Perfil</b> y busca “¿Ya habías llenado tu perfil?”. Pon el correo que usaste y te enviamos un código de 6 números para recuperarlo. Para que no se borre, instala la app en tu teléfono.", a: [A.perfil] }; } },
     { id: "app", k: { app: 3, aplicacion: 3, descargar: 3, instalar: 3, celular: 1.5, telefono: 0.5, perfil: 2.5, iphone: 2, android: 2, pagina: 1, web: 1.5 },
       r: function () {
         return APP
-          ? { h: "En la sección <b>Perfil</b> de esta app puedes contarnos de ti (miembro o visita) y dónde te gustaría servir. Lo recibe la oficina de CDA.", a: [A.perfil] }
-          : { h: "La app de CDA es gratis: abre <b>app.cdaministry.org</b> en tu celular y escoge “Agregar a pantalla de inicio”. Ahí tienes el culto en vivo, el calendario, ofrendas y tu perfil.", a: [{ t: "Abrir la app", href: "https://app.cdaministry.org", fuerte: true }] };
+          ? { h: "En la sección <b>Perfil</b> de esta app puedes contarnos de ti (miembro o visita) y dónde te gustaría servir. Lo recibe la oficina de CDA. Para compartir la app: en iPhone está en el App Store, y en cualquier teléfono se abre en <b>app.cdaministry.org</b>.", a: [A.perfil, { t: "App Store", href: APPSTORE }] }
+          : { h: "La app de CDA es gratis. En iPhone búscala en el App Store como “CDA Casa del Alfarero”. En cualquier teléfono también puedes abrir <b>app.cdaministry.org</b> y escoger “Agregar a pantalla de inicio”. Ahí tienes el culto en vivo, el calendario, ofrendas y tu perfil.", a: [{ t: "Abrir la app", href: "https://app.cdaministry.org", fuerte: true }, { t: "App Store", href: APPSTORE }] };
       } }
   ];
 
@@ -357,10 +377,10 @@
     wrap = el("div", "cdab-wrap"); wrap.hidden = true;
     wrap.setAttribute("role", "dialog"); wrap.setAttribute("aria-modal", "true"); wrap.setAttribute("aria-labelledby", "cdabT");
     wrap.innerHTML =
-      '<div class="cdab-head"><div class="cdab-av" aria-hidden="true">CDA</div><div class="cdab-tt"><b id="cdabT">Asistente CDA</b><small>Respuestas al instante</small></div>' +
+      '<div class="cdab-head"><div class="cdab-av" aria-hidden="true">B</div><div class="cdab-tt"><b id="cdabT">' + NOMBRE + '</b><small>Asistente virtual de CDA</small></div>' +
       '<button class="cdab-x" type="button" aria-label="Cerrar asistente">×</button></div>' +
       '<div class="cdab-log" role="log" aria-live="polite"></div>' +
-      '<div class="cdab-note">Respuestas automáticas con información oficial de CDA.</div>' +
+      '<div class="cdab-note">Soy un asistente automático: respondo con información pública de CDA.</div>' +
       '<form class="cdab-foot" autocomplete="off"><input class="cdab-in" type="text" maxlength="300" placeholder="Escribe tu pregunta…" aria-label="Escribe tu pregunta">' +
       '<button class="cdab-send" type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></form>';
     document.body.appendChild(wrap);
@@ -483,7 +503,7 @@
     }
     if (!iniciado) {
       iniciado = true;
-      bot({ h: "¡Hola! Bendiciones 👋 Soy el asistente de <b>CDA Casa del Alfarero</b>. Pregúntame lo que quieras: horarios, cómo llegar, cómo ofrendar, el culto en vivo y más.", chips: true }, true);
+      bot({ h: saludoHora() + (primerNombre() ? ", " + escapar(primerNombre()) : "") + "! Bendiciones 👋 Soy <b>" + NOMBRE + "</b>, el asistente virtual de <b>CDA Casa del Alfarero</b>. Pregúntame lo que quieras: horarios, cómo llegar, cómo ofrendar, el culto en vivo y más.", chips: true }, true);
     }
     if (q) preguntar(q);
     setTimeout(function () { input.focus({ preventScroll: true }); }, 30);
@@ -494,6 +514,38 @@
     document.documentElement.style.overflow = "";
     if (ultimoFoco && ultimoFoco.focus) try { ultimoFoco.focus(); } catch (e) {}
   }
+
+  function saludoHora() { var h = Math.floor(ahoraOrlando().min / 60); return h < 12 ? "¡Buenos días" : h < 19 ? "¡Buenas tardes" : "¡Buenas noches"; }
+  function primerNombre() {
+    try { var p = JSON.parse(localStorage.getItem("cda-perfil") || "null"); var n = p && p.fullName ? String(p.fullName).trim().split(/\s+/)[0] : ""; return n.length > 1 && n.length < 25 ? n : ""; } catch (e) { return ""; }
+  }
+
+  // Bienvenida al abrir la app: una burbujita junto al botón de preguntas, una vez al día
+  function bienvenida() {
+    if (!APP || abierto) return;
+    var hoy = ymd(ahoraOrlando().fecha);
+    try { if (localStorage.getItem("cda-bienvenida") === hoy) return; localStorage.setItem("cda-bienvenida", hoy); } catch (e) {}
+    var st = document.createElement("style");
+    st.textContent = ".cdab-hi{position:fixed;z-index:8;right:max(16px,calc(50% - 224px));bottom:calc(146px + env(safe-area-inset-bottom,0px));max-width:min(300px,calc(100vw - 32px));background:#fff;color:#171a21;border-radius:18px 18px 6px 18px;box-shadow:0 14px 36px rgba(23,32,64,.22);padding:14px 40px 14px 14px;display:flex;gap:10px;align-items:flex-start;font-family:var(--body,Inter,system-ui,sans-serif);font-size:.95rem;line-height:1.4;animation:cdab-in .35s ease-out}" +
+      ".cdab-hi .cdab-av{width:36px;height:36px;font-size:.95rem}.cdab-hi b{font-family:var(--display,Montserrat,system-ui,sans-serif)}" +
+      ".cdab-hi .si{all:unset;cursor:pointer;display:inline-block;margin-top:8px;background:#171a21;color:#fff;font-weight:700;font-size:.85rem;padding:7px 14px;border-radius:999px}" +
+      ".cdab-hi .no{all:unset;cursor:pointer;position:absolute;top:6px;right:8px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;color:#5a6072;font-size:20px}" +
+      "@keyframes cdab-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.cdab-hi{animation:none}}" +
+      ".cdab-av{width:42px;height:42px;border-radius:50%;background:#171a21;color:#f5c518;display:grid;place-items:center;font-family:var(--display,Montserrat,system-ui,sans-serif);font-weight:900;flex:none}";
+    document.head.appendChild(st);
+    var n = primerNombre();
+    var b = el("div", "cdab-hi");
+    b.setAttribute("role", "status");
+    b.innerHTML = '<div class="cdab-av" aria-hidden="true">B</div><div>' + saludoHora() + (n ? ", " + escapar(n) : "") + '! Soy <b>' + NOMBRE + '</b>, el asistente virtual de CDA. ¿Te ayudo en algo?<br><button type="button" class="si">Hablemos</button></div><button type="button" class="no" aria-label="Cerrar saludo">×</button>';
+    function quitar() { if (b.parentNode) b.remove(); }
+    b.querySelector(".si").addEventListener("click", function () { quitar(); abrir(); });
+    b.querySelector(".no").addEventListener("click", quitar);
+    document.body.appendChild(b);
+    setTimeout(quitar, 15000);
+    document.addEventListener("click", function f(e) { if (!b.contains(e.target)) { quitar(); document.removeEventListener("click", f, true); } }, true);
+  }
+  function arrancar() { setTimeout(bienvenida, 1500); }
+  if (document.readyState === "complete") arrancar(); else window.addEventListener("load", arrancar);
 
   window.CDABot = { abrir: abrir, cerrar: cerrar, responder: responder, temas: TEMAS };
 })();
