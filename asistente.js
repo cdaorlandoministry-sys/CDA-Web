@@ -102,8 +102,8 @@
     zeffy: { t: "Ofrendar con tarjeta", href: ZEFFY, fuerte: true },
     ofrendar: function () { return Object.assign({ t: "Ver formas de ofrendar" }, ir("#ofrendar", "ofrendar")); },
     cita: { t: "Agenda tu cita", href: CITA, fuerte: true },
-    llamar: { t: "Llamar " + TEL, href: "tel:" + TEL_URI },
-    texto: { t: "Enviar texto", href: "sms:" + TEL_URI },
+    llamar: { t: "Enviar texto al " + TEL, href: "sms:" + TEL_URI }, // Octavio (22-dic): no recibir llamadas, solo mensajes de texto
+    texto: { t: "Enviar texto al " + TEL, href: "sms:" + TEL_URI },
     correo: { t: "Enviar correo", href: "mailto:" + CORREO },
     ig: { t: "Instagram", href: IG },
     fb: { t: "Facebook", href: FB },
@@ -115,6 +115,22 @@
     visita: function () { return Object.assign({ t: "Planifica tu visita" }, ir("#visitanos", "visitanos")); }
   };
   function acc(x) { return typeof x === "function" ? x() : x; }
+
+
+  // Ministerios (fuente: sección Ministerios de cdaministry.org). Solo nombres públicos, nunca teléfonos ni datos personales.
+  var MINIS = [
+    { id: "adoracion", n: "Adoración · New Season Worship", lid: "Ángel Gómez", d: "Alabanza, danza y equipo de medios que sirven en cada culto.", k: { alabanza: 4, adoracion: 4, musica: 4, musico: 4, coro: 4, cantar: 4, canto: 3, cantante: 4, danza: 4, danzar: 4, bailar: 3, "new season": 5, worship: 4, banda: 3, guitarra: 4, piano: 4, bateria: 4, bajo: 2, instrumento: 4, tocar: 3, medios: 3, sonido: 3, camara: 2, proyeccion: 3 } },
+    { id: "jovenes", n: "Jóvenes", lid: "Ruth Ayala", d: "Clase de jóvenes en inglés a la hora de la predicación del domingo, discipulado, actividades y amistad para crecer juntos en la fe.", k: { joven: 4, jovenes: 4, juventud: 4, youth: 4, "anointed youth": 5, muchacho: 3, muchachos: 3, adolescentes: 2 } },
+    { id: "mujeres", n: "Mujeres", lid: "Pastora Andrea Orellana", d: "Discipulado y acompañamiento pastoral para las mujeres de la iglesia.", k: { mujeres: 4, mujer: 3, damas: 4, dama: 3, femenil: 4, hermanas: 2 } },
+    { id: "hombres", n: "Hombres", lid: "Obispo Octavio Guillén", d: "Discipulado y compañerismo para los hombres de la iglesia.", k: { hombres: 4, hombre: 3, caballeros: 4, caballero: 3, varones: 4, varon: 3 } },
+    { id: "intercesion", n: "Oración e intercesión", lid: "Rebeca Ayala", d: "Intercesión antes de cada culto, vigilias y ayuno congregacional.", k: { intercesion: 4, intercesor: 4, intercesores: 4, interceder: 4, vigilia: 4, vigilias: 4, "ministerio de oracion": 5, "grupo de oracion": 4, guerreros: 2 } },
+    { id: "evangelismo", n: "Evangelismo · CDA Groups", lid: "coordina el Obispo Octavio Guillén", d: "Grupos pequeños y CDA en los Hogares para alcanzar a nuestra comunidad.", k: { evangelismo: 4, evangelizar: 4, evangelista: 3, alcance: 3, misionero: 2 } },
+    { id: "ujieres", n: "Bienvenida y ujieres", lid: "Alexander Verdejo y Rebeca Ayala", d: "Te reciben desde el estacionamiento, te dan la bienvenida y preparan el café.", k: { ujier: 4, ujieres: 4, bienvenida: 3, recibir: 2, protocolo: 3, hospitalidad: 4, servidores: 2 } },
+    { id: "administracion", n: "Administración", lid: "Ivelisse Negrón", d: "Coordina la administración de la iglesia y apoya a los pastores y ministerios.", k: { administracion: 4, administrativa: 4, administrador: 4, secretaria: 3, secretario: 3, tesorera: 2, tesorero: 2 } },
+    { id: "comunicacion", n: "Comunicación", lid: "Marilyn Cardona", d: "Redes sociales, anuncios y contenido de la iglesia.", k: { comunicacion: 4, "redes sociales": 4, "las redes": 3, anuncios: 3, publicaciones: 3, contenido: 3, fotos: 2, fotografo: 3, diseno: 3, "community manager": 4, maneja: 2, "quien maneja": 3 } },
+    { id: "liderazgo", n: "Liderazgo", lid: "Gilberto Jiménez", d: "Sirve junto a los pastores y al equipo de líderes de CDA.", k: { liderazgo: 4, gilberto: 4 } }
+  ];
+  MINIS.unshift({ id: "ninosmin", n: "Niños y Teens", lid: "Rosalie Tirado", d: "Clases para niños y teens en inglés a la hora de la predicación del domingo, con un equipo que cuida a cada niño.", k: {} });
 
   // ---------- Respuestas ----------
   var LISTA_HORARIOS =
@@ -164,7 +180,7 @@
       r: function () { return { h: "¡Amén! Gracias a ti. Si tienes otra pregunta, aquí estoy. ¡Dios te bendiga!" }; } },
     { id: "proximo", chip: "¿Cuándo es la próxima reunión?", k: { proximo: 3, proxima: 3, siguiente: 3, "esta semana": 3, ahorita: 2, ahora: 1.5 },
       r: rProximo },
-    { id: "horarios", chip: "Horarios", k: { horario: 3, hora: 2, service: 3, time: 2, cuando: 1, reunion: 2, reunen: 2, servicio: 2, culto: 1.5, cultos: 2, misa: 2, dia: 1, semana: 1, abren: 2, actividade: 1.5, programa: 1.5 },
+    { id: "horarios", chip: "Horarios", k: { horario: 3, hora: 2, "cuando es el culto": 4, "cuando es la iglesia": 4, "cuando hay culto": 4, "que dias": 3, service: 3, time: 2, cuando: 1, reunion: 2, reunen: 2, servicio: 2, culto: 1.5, cultos: 2, misa: 2, dia: 1, semana: 1, abren: 2, actividade: 1.5, programa: 1.5 },
       r: function () { return { h: "Nuestros horarios (hora de Orlando):" + LISTA_HORARIOS + "El culto del domingo dura alrededor de hora y media (12:00 a 1:30 pm).", a: [A.calendario, A.vivo] }; } },
     { id: "domingo", k: { domingo: 3, dominical: 3, "culto dominical": 2, "12 pm": 2, mediodia: 2, dura: 2, "cuanto dura": 2, termina: 4, terminan: 4, "que esperar": 3, orden: 1 },
       r: function () {
@@ -174,15 +190,15 @@
           "<li><b>12:50 pm</b>: predicación. Los niños, teens y jóvenes pasan a su clase en inglés.</li>" +
           "<li><b>1:20 pm</b>: ministración y oración.</li><li><b>1:30 pm</b>: cierre. ¡Quédate a conocer a la familia!</li></ul>", a: [A.gmaps, A.vivo] };
       } },
-    { id: "visita", chip: "Es mi primera visita", k: { primera: 3, "primera vez": 4, nuevo: 2, nueva: 2, visitar: 3, visita: 2, visitante: 3, conocer: 2, llegar: 1, cafe: 2, estacionamiento: 3, parqueo: 3, parking: 3, estacionar: 3 },
+    { id: "visita", chip: "Es mi primera visita", k: { primera: 3, "primera vez": 4, nuevo: 2, nueva: 2, visitar: 3, visitarlo: 3, visitarle: 3, visita: 2, visitante: 3, conocer: 2, llegar: 1, cafe: 2, estacionamiento: 3, parqueo: 3, parking: 3, estacionar: 3, vestir: 3, visto: 2, vestimenta: 4, "como me visto": 5, "que ropa": 5, "ropa me pongo": 5, formal: 3, traje: 2, corbata: 3, jean: 4, jeans: 4, pantalon: 3, vestido: 3, "puedo ir": 3, "podemos ir": 4 },
       r: function () {
-        return { h: "¡Qué alegría que quieras visitarnos! Te esperamos el <b>domingo a las 12:00 pm</b> en " + DIR + ". Desde las 11:30 am los ujieres te reciben en el estacionamiento y hay café en la entrada. El culto es en español y dura hora y media. Si traes niños, a la hora de la predicación pasan a su clase en inglés.", a: [A.gmaps, A.amaps, A.visita] };
+        return { h: "¡Qué alegría que quieras visitarnos! Te esperamos el <b>domingo a las 12:00 pm</b> en " + DIR + ". Desde las 11:30 am los ujieres te reciben en el estacionamiento y hay café en la entrada. El culto es en español y dura hora y media. Si traes niños, a la hora de la predicación pasan a su clase en inglés. Ven tal como estás: no hay un código de vestimenta.", a: [A.gmaps, A.amaps, A.visita] };
       } },
     { id: "direccion", chip: "¿Dónde están?", k: { donde: 3, direccion: 3, ubicacion: 3, ubicado: 3, ubican: 3, queda: 2, quedan: 3, dnde: 3, donde: 3, mapa: 3, llego: 3, llegar: 2, address: 3, lugar: 1.5, templo: 1.5, iglesia: 0.5, gps: 3, orlando: 1 },
       r: function () { return { h: "Estamos en <b>" + DIR + "</b> (CDA Casa del Alfarero). Hay estacionamiento y los ujieres te reciben desde ahí.", a: [A.gmaps, A.amaps] }; } },
-    { id: "vivo", chip: "Ver en vivo", k: { vivo: 3, "en vivo": 3, transmision: 3, transmiten: 3, youtube: 3, online: 2, "en linea": 2, internet: 2, virtual: 2, ver: 1, video: 2, grabado: 2, predicacion: 1.5, mensaje: 1, live: 3, facebook: 0.5 },
+    { id: "vivo", chip: "Ver en vivo", k: { vivo: 3, "en vivo": 3, transmision: 3, transmiten: 3, youtube: 3, online: 2, "en linea": 2, internet: 2, virtual: 2, ver: 1, video: 2, grabado: 2, predicacion: 1.5, mensaje: 1, live: 3, facebook: 0.5, link: 2, enlace: 2, "link del culto": 5, "ya empezo": 5, empezo: 3, predica: 3, predicas: 3, sermon: 3, sermones: 3, grabada: 2.5, "domingo pasado": 5, pasado: 2, anterior: 2, "ultimo culto": 5 },
       r: function () { return { h: "Transmitimos el culto dominical en vivo por YouTube, los <b>domingos a las 12:00 pm</b>, en el canal <b>@cdaministry4488</b>. Ahí también están los cultos anteriores.", a: [A.vivo, A.youtube] }; } },
-    { id: "ofrendar", chip: "Ofrendar", k: { ofrenda: 3, ofrendar: 3, diezmo: 3, diezmar: 3, donar: 3, donacion: 3, dar: 1, zelle: 3, paypal: 3, zeffy: 3, tarjeta: 2, pagar: 1.5, pago: 1.5, dinero: 2, apoyar: 1.5, aportar: 2, misiones: 2, sembrar: 2, siembra: 2, cheque: 2, "apple pay": 3, "google pay": 3 },
+    { id: "ofrendar", chip: "Ofrendar", k: { ofrenda: 3, ofrendar: 3, diezmo: 3, diezmar: 3, donar: 3, dono: 3, donativo: 3, donacion: 3, dar: 1, zelle: 3, paypal: 3, zeffy: 3, tarjeta: 2, pagar: 1.5, pago: 1.5, dinero: 2, apoyar: 1.5, aportar: 2, misiones: 2, sembrar: 2, siembra: 2, cheque: 2, "apple pay": 3, "google pay": 3 },
       r: function () {
         return { h: "¡Gracias por tu generosidad! Puedes ofrendar así:<ul>" +
           "<li><b>Con tarjeta, Apple Pay o Google Pay</b> (en línea, sin comisión): escoge Diezmo, Ofrenda, Ofrenda de amor a los pastores, Misiones o CDA Groups.</li>" +
@@ -190,30 +206,29 @@
           "<li><b>PayPal</b>: @CDA ORLANDO INC.</li>" +
           "<li><b>En el culto</b> del domingo.</li></ul>En el memo escribe “Diezmo”, “Ofrenda” o el proyecto.", a: [A.zeffy, A.ofrendar] };
       } },
-    { id: "ninos", chip: "Clases para niños", k: { nino: 3, ninos: 3, hijo: 3, hija: 3, hijos: 3, teen: 3, teens: 3, adolescente: 3, joven: 3, jovenes: 3, juventud: 3, kids: 3, youth: 3, salon: 2, escuelita: 3, bebe: 2, clase: 1.5, familia: 1 },
-      r: function () { return { h: "Los domingos, a la hora de la predicación (12:50 pm), los <b>niños, teens y jóvenes</b> pasan cada uno a su salón para su clase, <b>en inglés</b>. Los adultos se quedan en el culto con el pastor. Hay un equipo que cuida a cada niño.", a: [A.ministerios] }; } },
-    { id: "idioma", k: { ingles: 3, english: 3, espanol: 3, spanish: 3, idioma: 3, language: 3, bilingue: 3, habla: 1 },
+    { id: "ninos", chip: "Clases para niños", k: { nino: 3, ninos: 3, hijo: 3, hija: 3, hijos: 3, teen: 3, teens: 3, adolescente: 3, kids: 3, "escuela dominical": 5, guarderia: 3, rosalie: 3, tirado: 3, nenes: 3, nene: 3, salon: 2, escuelita: 3, bebe: 3, clase: 1.5, familia: 1 },
+      r: function () { return { h: "Los domingos, a la hora de la predicación (12:50 pm), los <b>niños, teens y jóvenes</b> pasan cada uno a su salón para su clase, <b>en inglés</b>. Los adultos se quedan en el culto con el pastor. Hay un equipo que cuida a cada niño. El ministerio de Niños y Teens lo lidera Rosalie Tirado, y el de Jóvenes, Ruth Ayala.", a: [A.ministerios] }; } },
+    { id: "idioma", k: { ingles: 3, english: 3, "in english": 5, "en ingles": 4, espanol: 3, spanish: 3, idioma: 3, language: 3, bilingue: 3, habla: 1 },
       r: function () { return { h: "El culto dominical es <b>en español</b>. Las clases de niños, teens y jóvenes (a la hora de la predicación) son <b>en inglés</b>." }; } },
-    { id: "miercoles", k: { miercoles: 3, estudio: 3, "estudio biblico": 3, zoom: 3, hibrido: 3, biblia: 1.5 },
+    { id: "miercoles", k: { miercoles: 3, estudio: 3, "estudio biblico": 3, zoom: 3, "link del zoom": 5, "link de zoom": 5, hibrido: 3, biblia: 1.5 },
       r: function () { return { h: "Los <b>miércoles a las 7:30 pm</b> tenemos estudio bíblico y oración para toda la congregación. Es híbrido: puedes venir al templo o conectarte por Zoom. Para el enlace de Zoom, escríbenos.", a: [A.texto, A.correo] }; } },
     { id: "oracion5", k: { madrugada: 3, temprano: 3, "5 am": 3, "5am": 3, videollamada: 3, martes: 2, jueves: 2, intercesion: 2, conectarme: 2, conectar: 1.5 },
       r: function () { return { h: "Los <b>martes y jueves a las 5:00 am</b> oramos juntos por videollamada desde casa. Si quieres la información para conectarte, escríbenos y te la mandamos.", a: [A.texto, A.correo, A.orar] }; } },
-    { id: "pedido", chip: "Pedir oración", k: { orar: 3, oracion: 2.5, pedido: 3, "oren por": 4, "oracion por": 3, enfermo: 3, enferma: 3, enfermedad: 3, salud: 2, necesito: 1, ayuda: 1, problema: 2, triste: 3, sanidad: 3, "por mi": 1, hospital: 3, peticion: 3, oremos: 3 },
+    { id: "pedido", chip: "Pedir oración", k: { orar: 3, oracion: 2.5, pedido: 3, "oren por": 4, "oracion por": 3, enfermo: 3, enferma: 3, enfermedad: 3, salud: 2, necesito: 1, ayuda: 1, problema: 2, triste: 3, sanidad: 3, "momento dificil": 5, dificil: 3, ansiedad: 3, depresion: 3, deprimido: 3, deprimida: 3, angustia: 3, duelo: 3, fallecio: 3, murio: 3, "por mi": 1, hospital: 3, peticion: 3, oremos: 3 },
       r: function () { return { h: "Será un privilegio orar por ti 🙏 Escribe tu pedido aquí y lo recibe el equipo pastoral de CDA. Solo el equipo de la iglesia lo ve. También oramos juntos los martes y jueves a las 5:00 am por videollamada.", a: [A.orar, A.llamar] }; } },
-    { id: "instituto", chip: "Instituto Bíblico", k: { instituto: 3, cts: 3, teologia: 3, teologico: 3, estudiar: 2, curso: 2, cursos: 2, lunes: 2, seminario: 3, formacion: 2, ministerial: 2, matricula: 3, inscribirme: 1 },
+    { id: "instituto", chip: "Instituto Bíblico", k: { instituto: 3, cts: 3, teologia: 3, teologico: 3, estudiar: 2, curso: 2, cursos: 2, lunes: 2, seminario: 3, formacion: 2, ministerial: 2, matricula: 3, inscribirme: 1, "estudiar online": 5, "estudiar en linea": 5, "clases en linea": 4, "clases online": 4 },
       r: function () { return { h: "El <b>Instituto Bíblico</b> es los <b>lunes de 7:00 a 10:00 pm</b>: formación bíblica y ministerial con el CTS, Centro Híbrido Orlando, presencial y en línea. Lo dirige la Pastora Andrea Orellana. Para inscribirte o preguntar, escribe a <b>" + CTS + "</b>.", a: [{ t: "Escribir al Instituto", href: "mailto:" + CTS, fuerte: true }] }; } },
-    { id: "cita", chip: "Cita con el pastor", k: { cita: 3, consejeria: 3, consejo: 3, aconsejar: 3, "hablar con el pastor": 4, "con el pastor": 2, reunirme: 3, consulta: 2, agendar: 3, appointment: 3, matrimonio: 2, consejero: 3 },
+    { id: "cita", chip: "Cita con el pastor", k: { cita: 3, consejeria: 3, consejo: 3, aconsejar: 3, "hablar con el pastor": 4, "hablar con la pastora": 5, "con la pastora": 4, "con el pastor": 2, reunirme: 3, consulta: 2, agendar: 3, appointment: 3, matrimonio: 2, consejero: 3 },
       r: function () {
         return { h: "Puedes agendar una cita de <b>30 minutos</b> con el Obispo Octavio Guillén, en el templo o por video (Google Meet). Horarios (hora de Orlando):<ul>" +
           "<li><b>Martes</b>: 9:00 am a 12:00 pm y 6:00 a 8:00 pm</li><li><b>Miércoles</b>: 6:00 a 7:00 pm</li><li><b>Viernes</b>: 6:00 a 8:00 pm</li></ul>La confirmación y el enlace de Meet te llegan a tu correo." + (ymd(ahoraOrlando().fecha) <= "2026-12-25" ? "<br><b>Ojo:</b> el viernes 25 de diciembre no hay citas por Navidad." : ""), a: [A.cita] };
       } },
     { id: "pastores", k: { pastor: 2.5, pastora: 3, pastores: 3, obispo: 3, octavio: 3, andrea: 3, guillen: 3, orellana: 3, lider: 1, quien: 1, dirige: 2 },
       r: function () { return { h: "Nuestros pastores son el <b>Obispo Octavio Guillén</b>, pastor principal, y la <b>Pastora Andrea Orellana</b>, pastora ejecutiva y directora del Instituto Bíblico. Si quieres hablar con el pastor, puedes agendar una cita.", a: [A.cita] }; } },
-    { id: "ministerios", chip: "Ministerios", k: { ministerio: 3, ministerios: 3, servir: 3, sirvo: 2, voluntario: 3, ayudar: 1.5, involucrar: 3, alabanza: 2.5, adoracion: 2.5, musica: 3, coro: 3, cantar: 3, danza: 3, ujier: 3, ujieres: 3, mujeres: 3, damas: 3, hombres: 3, caballeros: 3, evangelismo: 3, grupo: 2, grupos: 2, "cda groups": 3, hogares: 3, celula: 3, medios: 2, comunicacion: 2 },
+    { id: "ministerios", chip: "Ministerios", k: { ministerio: 3, ministerios: 3, servir: 3, sirvo: 2, voluntario: 3, ayudar: 1.5, involucrar: 3, unirme: 2, participar: 2, "ayudar en la iglesia": 5, "como puedo ayudar": 4, lideres: 3, "los lideres": 3, equipo: 1.5 },
       r: function () {
         return { h: "¡Hay un lugar para ti! Nuestros ministerios:<ul>" +
-          "<li>Adoración · New Season Worship (alabanza, danza y medios)</li><li>Niños y Teens</li><li>Jóvenes</li><li>Mujeres</li><li>Hombres</li>" +
-          "<li>Oración e intercesión</li><li>Evangelismo · CDA Groups y CDA en los Hogares</li><li>Bienvenida y ujieres</li><li>Comunicación</li></ul>" +
+          MINIS.map(function (m) { return "<li><b>" + m.n + "</b>: " + m.lid + "</li>"; }).join("") + "</ul>" +
           "Para servir, llena tu perfil en la app y marca dónde te gustaría servir. Te contactamos.", a: [A.perfil, A.ministerios] };
       } },
     { id: "eventos", chip: "Próximos eventos", k: { evento: 3, eventos: 3, actividad: 2.5, especial: 2, navidad: 3, navideno: 3, christmas: 3, "mi mejor regalo": 4, regalo: 2, "santa cena": 4, cena: 2, comunion: 3, celebracion: 1.5, fiesta: 2, programa: 1, concierto: 2 },
@@ -225,26 +240,26 @@
         var e = ev[0], f = new Date(e.f + "T00:00:00Z");
         return { h: "Para <b>" + e.n + "</b> (" + fechaLarga(f) + ", " + hora(e.h, e.m) + ") toca <b>Regístrate</b>. Es gratis: pones tu nombre y cuántos vienen, y te llega tu boleto con código para la entrada.", a: [{ t: "Regístrate: " + e.reg, reg: e.reg, fuerte: true }] };
       } },
-    { id: "contacto", chip: "Hablar con una persona", k: { telefono: 3, llamar: 3, numero: 3, contacto: 3, contactar: 3, comunicar: 2, correo: 3, email: 3, mail: 2, whatsapp: 3, texto: 2, mensaje: 1, persona: 3, humano: 3, alguien: 2, oficina: 3, redes: 3, instagram: 3, facebook: 2.5, escribir: 1.5, hablar: 1.5 },
-      r: function () { return { h: "¡Con gusto te atendemos! Llámanos o envíanos un texto al <b>" + TEL + "</b>, escribe a <b>" + CORREO + "</b>, o búscanos en Instagram (@cdaministry) y Facebook. También puedes dejar tu pregunta aquí y te respondemos.", a: [A.llamar, A.texto, A.correo, A.ig, A.fb, A.preguntar] }; } },
-    { id: "nosotros", k: { quienes: 1, "quienes son": 2, "que iglesia": 4, "que tipo de iglesia": 4, denominacion: 3, "iglesia de dios": 4, cristiana: 2, evangelica: 3, pentecostal: 3, catolica: 2, creen: 3, creencia: 3, historia: 3, "casa del alfarero": 3, alfarero: 2, nombre: 1.5, significa: 2, anos: 1.5, vasijas: 3, lema: 3, vision: 2, mision: 1.5 },
+    { id: "contacto", chip: "Hablar con una persona", k: { telefono: 3, llamar: 3, llamada: 3, "puedo llamar": 4, numero: 3, contacto: 3, contactar: 3, comunicar: 2, correo: 3, email: 3, mail: 2, whatsapp: 3, texto: 2, mensaje: 1, persona: 3, humano: 3, alguien: 2, oficina: 3, redes: 3, instagram: 3, facebook: 2.5, escribir: 1.5, hablar: 1.5 },
+      r: function () { return { h: "¡Con gusto te atendemos! Envíanos un mensaje de texto al <b>" + TEL + "</b> (solo mensajes de texto, no recibimos llamadas), escribe a <b>" + CORREO + "</b>, o búscanos en Instagram (@cdaministry) y Facebook. También puedes dejar tu pregunta aquí y te respondemos.", a: [A.llamar, A.texto, A.correo, A.ig, A.fb, A.preguntar] }; } },
+    { id: "nosotros", k: { quienes: 1, "quienes son": 2, "que iglesia": 4, "que tipo de iglesia": 4, denominacion: 3, "iglesia de dios": 4, cristiana: 2, evangelica: 3, pentecostal: 3, catolica: 3, catolico: 3, bautista: 3, adventista: 3, region: 3, "region sureste": 4, "cuantos anos": 4, "anos tienen": 3, creen: 3, creencia: 3, historia: 3, "casa del alfarero": 3, alfarero: 2, nombre: 1.5, significa: 2, anos: 1.5, vasijas: 3, lema: 3, vision: 2, mision: 0.5 },
       r: function () { return { h: "Somos <b>CDA Casa del Alfarero</b>, una iglesia hispana de la <b>Iglesia de Dios</b>, Región Sureste Hispana, con más de diez años en Orlando. Somos una familia de muchas naciones. Nuestro lema: <i>“Transformados en las manos del Alfarero”</i> (Proyecto Vasijas Nuevas), inspirado en Jeremías 18:3-4.", a: [A.visita] }; } },
-    { id: "pastoral", k: { bautismo: 3, bautizar: 3, bautizarme: 3, bautizo: 3, boda: 3, casarme: 3, casar: 2, membresia: 3, miembro: 2.5, presentacion: 2, "presentar a mi": 3, funeral: 3, dedicar: 2, consejeria: 1 },
+    { id: "pastoral", k: { bautismo: 3, bautizar: 3, bautizarme: 3, bautizo: 3, boda: 3, casarme: 3, casar: 2, membresia: 3, miembro: 2.5, presentacion: 2, "presentar a mi": 5, "presentar al bebe": 6, "presentacion de nino": 6, funeral: 3, dedicar: 2, consejeria: 1 },
       r: function () { return { h: "Para eso lo mejor es hablar directamente con el pastor. Agenda una cita y él te orienta sobre los pasos. Si quieres ser miembro, también puedes llenar tu perfil en la app.", a: [A.cita, A.perfil, A.llamar] }; } },
-    { id: "bot", k: { "quien eres": 4, "como te llamas": 4, "tu nombre": 3, alfa: 4, alpha: 4, alfha: 4, asistente: 2, robot: 3, "eres humano": 4, "eres real": 4, "eres una persona": 4, ia: 2, "inteligencia artificial": 4, chatbot: 3 },
+    { id: "bot", k: { "quien eres": 4, "como te llamas": 4, "tu nombre": 3, alfa: 2.5, alpha: 2.5, alfha: 2.5, asistente: 2, robot: 3, "eres humano": 4, "eres real": 4, "eres una persona": 4, ia: 2, "inteligencia artificial": 4, chatbot: 3 },
       r: function () { return { h: "Me llamo <b>" + NOMBRE + "</b> 😊 Soy el asistente virtual de CDA Casa del Alfarero. Mi trabajo es ayudarte a conocer la iglesia y conectarte con ella. No soy una persona: respondo con la información pública de CDA. Si necesitas a alguien del equipo, te pongo en contacto.", a: [A.preguntar, A.llamar], chips: true }; } },
     { id: "adios", k: { adios: 3, chao: 3, bye: 3, "hasta luego": 4, "nos vemos": 4, "buenas noches": 1 },
       r: function () { return { h: "¡Dios te bendiga! Aquí estaré cuando me necesites. Te esperamos el <b>domingo a las 12:00 pm</b> 🙌" }; } },
-    { id: "jesus", chip: "Quiero conocer a Jesús", k: { jesus: 3, cristo: 3, salvacion: 4, salvo: 3, "conocer a jesus": 5, "aceptar a cristo": 5, convertirme: 4, "nacer de nuevo": 4, perdon: 3, pecado: 3, "como ser cristiano": 5, fe: 1.5, creer: 2, "empezar de nuevo": 4 },
+    { id: "jesus", chip: "Quiero conocer a Jesús", k: { jesus: 3, cristo: 3, salvacion: 4, salvo: 3, "conocer a jesus": 5, "cambiar mi vida": 5, "nueva vida": 4, "vida nueva": 4, arrepentir: 3, convertirme: 4, "aceptar a cristo": 5, convertirme: 4, "nacer de nuevo": 4, perdon: 3, pecado: 3, "como ser cristiano": 5, fe: 1.5, creer: 2, "empezar de nuevo": 4 },
       r: function () { return { h: "¡Qué alegría que quieras conocer a Jesús! Él te ama y quiere darte vida nueva. La Biblia dice: <i>“Que si confesares con tu boca que Jesús es el Señor, y creyeres en tu corazón que Dios le levantó de los muertos, serás salvo.”</i> (Romanos 10:9, RVR1960).<br>Puedes hablar con Él ahora mismo en oración, con tus propias palabras. Y nos encantaría acompañarte: ven el domingo a las 12:00 pm o habla con el pastor.", a: [A.cita, A.orar, A.visita] }; } },
-    { id: "pilares", k: { pilare: 4, pilar: 3, vision: 3, mision: 3, "hechos 2": 4, celebracion: 2, educacion: 3, consagracion: 4, ayuno: 3, ayunar: 3, retiro: 4, retiros: 4, vigilia: 3, "de casa en casa": 4 },
-      r: function () { return { h: "Queremos ser una iglesia viva toda la semana, no solo el domingo. Como la iglesia de Hechos 2, organizamos nuestra vida en <b>cuatro pilares</b>:<ul><li><b>Celebración</b>: el culto del domingo y los cultos de ministerios, con alabanza y danza.</li><li><b>Educación</b>: el Instituto Bíblico los lunes y los estudios bíblicos.</li><li><b>Evangelismo</b>: CDA Groups, CDA en los Hogares y eventos para alcanzar a la comunidad.</li><li><b>Consagración</b>: vida de oración y ayuno congregacional, y retiros espirituales tres veces al año.</li></ul>", a: [A.calendario] }; } },
-    { id: "grupos", k: { "cda groups": 5, "cda en los hogares": 5, hogares: 4, hogar: 2, "grupo pequeno": 5, "grupos pequenos": 5, celula: 4, celulas: 4, "grupo en casa": 5 },
+    { id: "pilares", k: { pilare: 4, pilar: 3, vision: 3, mision: 4, proposito: 3, "por que existen": 5, "a que se dedican": 4, "que hacen": 3, objetivo: 2, "hechos 2": 4, celebracion: 2, educacion: 3, consagracion: 4, ayuno: 3, ayunar: 3, retiro: 4, retiros: 4, vigilia: 3, "de casa en casa": 4 },
+      r: function () { return { h: "Nuestra misión: existimos para <b>evangelizar</b> vidas con las buenas nuevas, <b>afirmar</b> con seguimiento espiritual, <b>discipular</b> y <b>enviar</b> líderes para extender el Reino de Dios.<br>Queremos ser una iglesia viva toda la semana, no solo el domingo. Como la iglesia de Hechos 2, organizamos nuestra vida en <b>cuatro pilares</b>:<ul><li><b>Celebración</b>: el culto del domingo y los cultos de ministerios, con alabanza y danza.</li><li><b>Educación</b>: el Instituto Bíblico los lunes y los estudios bíblicos.</li><li><b>Evangelismo</b>: CDA Groups, CDA en los Hogares y eventos para alcanzar a la comunidad.</li><li><b>Consagración</b>: vida de oración y ayuno congregacional, y retiros espirituales tres veces al año.</li></ul>", a: [A.calendario] }; } },
+    { id: "grupos", k: { "cda groups": 5, "cda en los hogares": 5, hogares: 4, hogar: 2, casas: 3, "en las casas": 5, "casa en casa": 5, "grupo pequeno": 5, "grupos pequenos": 5, celula: 4, celulas: 4, "grupo en casa": 5 },
       r: function () { return { h: "<b>CDA Groups</b> y <b>CDA en los Hogares</b> son grupos pequeños que se reúnen de casa en casa para crecer juntos y alcanzar a nuestra comunidad. Para unirte, llena tu perfil y marca “Unirme a un grupo CDA en los Hogares”: te contactamos.", a: [A.perfil, A.llamar] }; } },
     { id: "recibo", k: { recibo: 4, recibos: 4, impuesto: 4, impuestos: 4, taxes: 4, tax: 3, deducible: 4, deducir: 4, "comprobante": 4, "estado de cuenta": 3, "501": 3 },
-      r: function () { return { h: "Si ofrendas en línea con tarjeta (Zeffy), te llega un recibo a tu correo al instante. Para un resumen de tus ofrendas por otros medios, escríbenos o llámanos y la oficina te ayuda.", a: [A.correo, A.llamar] }; } },
+      r: function () { return { h: "Si ofrendas en línea con tarjeta (Zeffy), te llega un recibo a tu correo al instante. Para un resumen de tus ofrendas por otros medios, envíanos un mensaje de texto o un correo y la oficina te ayuda.", a: [A.correo, A.llamar] }; } },
     { id: "ayuda", k: { "ayuda economica": 5, comida: 4, alimento: 4, alimentos: 4, renta: 4, despensa: 4, ropa: 3, necesidad: 3, "no tengo trabajo": 5, desempleado: 4, crisis: 3, emergencia: 3, albergue: 4 },
-      r: function () { return { h: "Lamentamos que estés pasando por un momento difícil. Escríbenos o llámanos al <b>" + TEL + "</b> y el equipo pastoral te orienta. También podemos orar por ti.", a: [A.llamar, A.texto, A.orar] }; } },
+      r: function () { return { h: "Lamentamos que estés pasando por un momento difícil. Envíanos un mensaje de texto al <b>" + TEL + "</b> o escríbenos, y el equipo pastoral te orienta. También podemos orar por ti.", a: [A.llamar, A.texto, A.orar] }; } },
     { id: "privacidad", k: { privacidad: 4, privado: 3, datos: 2.5, "mis datos": 4, seguro: 1.5, seguridad: 2, borrar: 3, eliminar: 3, "quien ve": 4, anuncios: 3, rastreo: 3 },
       r: function () { return { h: "Tus datos están cuidados: la app no tiene anuncios ni rastreo, y no hay que crear cuenta. Tu perfil se guarda en tu teléfono y se envía solo a la oficina de CDA. Si quieres que borremos tus datos, escríbenos a <b>" + CORREO + "</b>.", a: [{ t: "Política de privacidad", href: "https://cdaministry.org/privacidad/" }, A.correo] }; } },
     { id: "recuperar", k: { recuperar: 4, "se borro": 5, "se me borro": 5, perdi: 3, "perdi mi perfil": 5, codigo: 2.5, "otro telefono": 4, "telefono nuevo": 4, "cambie de telefono": 5 },
@@ -257,8 +272,18 @@
       } }
   ];
 
+  MINIS.forEach(function (m) {
+    if (!Object.keys(m.k).length) return;
+    var k = Object.assign({}, m.k);
+    norm(m.lid).split(" ").forEach(function (w) { if (w.length >= 4 && " obispo pastora octavio andrea guillen orellana coordina ".indexOf(" " + w + " ") < 0) k[w] = 3; });
+    TEMAS.push({ id: m.id, k: k, r: function () {
+      return { h: "<b>" + m.n + "</b>: " + m.d + " Líder: <b>" + m.lid.replace(/^coordina el /, "") + "</b>." +
+        "<br>Si quieres servir aquí, llena tu perfil en la app y marca este ministerio, o escríbenos y te ponemos en contacto con el equipo. (Por privacidad, no damos teléfonos personales de los líderes.)", a: [A.perfil, A.preguntar] };
+    } });
+  });
+
   // ---------- Comprensión del texto ----------
-  var VACIAS = " que de la el los las un una unos unas y o a e en es son por para con se me mi mis te tu tus su sus le les lo al del como hay tiene tienen tengo ustedes usted yo quiero quisiera saber puedo puede podria cual cuales si no muy mas este esta estos esas eso ese the is ";
+  var VACIAS = " que de la el los las un una unos unas y o a e en es son por para con se me mi mis te tu tus su sus le les lo al del como hay tiene tienen tengo ustedes usted yo quiero quisiera saber puedo puede podria cual cuales cuanto cuanta cuantos cuantas si no muy mas este esta estos esas eso ese the is ";
   function norm(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ñ/g, "n").replace(/[^a-z0-9]+/g, " ").trim(); }
   function raiz(w) { if (w.length > 3 && w.slice(-1) === "s") w = w.slice(0, -1); if (w.length > 4 && w.slice(-1) === "e") w = w.slice(0, -1); return w; }
   function palabras(s) { return norm(s).split(" ").filter(function (w) { return w && VACIAS.indexOf(" " + w + " ") < 0; }).map(raiz); }
@@ -310,8 +335,17 @@
   }
   function diaPedido(texto) {
     var n = " " + norm(texto) + " ", now = ahoraOrlando();
-    if (/ hoy /.test(n)) return { f: now.fecha, et: "hoy" };
+    if (/ (hoy|esta noche|esta tarde|hoy en la noche|ahorita) /.test(n)) return { f: now.fecha, et: "hoy" };
     if (/ manana /.test(n) && !/ (en|por|de) la manana /.test(n)) return { f: masDias(now.fecha, 1), et: "mañana" };
+    var mm = n.match(/ (?:el )?(\d{1,2}) de (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre) /) || n.match(/ el (\d{1,2}) /);
+    if (mm) {
+      var d = +mm[1], mes = mm[2] ? MESES.indexOf(mm[2]) : now.fecha.getUTCMonth(), y = now.fecha.getUTCFullYear();
+      if (d >= 1 && d <= 31) {
+        var f = new Date(Date.UTC(y, mes, d));
+        if (f < masDias(now.fecha, -1)) f = mm[2] ? new Date(Date.UTC(y + 1, mes, d)) : new Date(Date.UTC(y, mes + 1, d));
+        return { f: f, et: null };
+      }
+    }
     var nombres = ["domingo", "lunes", "martes", "miercoles", "jueves", "viernes", "sabado"];
     for (var i = 0; i < 7; i++) if (n.indexOf(" " + nombres[i]) >= 0) {
       var k = (i - now.fecha.getUTCDay() + 7) % 7;
@@ -319,16 +353,59 @@
     }
     return null;
   }
-  function responder(texto) {
+  // Preguntas sensibles: datos personales, dinero interno, política, chismes. Se responden con amabilidad y sin datos.
+  var PERSONAS = "(pastor|pastora|obispo|octavio|andrea|guillen|orellana|lider|lideres|ujier|hermano|hermana|miembro|miembros|ivelisse|ivy|angel|gomez|ruth|ayala|rebeca|beky|alexander|verdejo|rosalie|tirado|marilyn|cardona|gilberto|jimenez|negron)";
+  var SENSIBLE = [
+    new RegExp("(telefono|numero|celular|cel|whatsapp|correo|email|direccion|casa|vive|viven|domicilio|redes|instagram|facebook)( \\w+){0,4} (de|del|de la|de los)( \\w+){0,2} " + PERSONAS),
+    new RegExp("(vive|viven|edad|anos tiene|cumpleanos|esposa|esposo|casado|casada|salario|sueldo|gana)( \\w+){0,3} " + PERSONAS),
+    new RegExp(PERSONAS + "( \\w+){0,3} (vive|viven|telefono personal|numero personal|celular|edad|anos tiene|cumpleanos|esposa|esposo|casado|casada|novia|novio|divorci|hijos tiene|salario|sueldo|gana|cobra|paga)"),
+    /(cuanto|cuantos|que tanto) (gana|cobra|le pagan|paga)/,
+    /(salario|sueldo) /,
+    /(cuanto|cuanta) (dinero|plata)( \w+){0,4} (recog|entra|tiene|junta|reciben|recaud)/,
+    /(finanzas|presupuesto|cuentas bancarias|estado de cuenta|balance) (de la iglesia|internas|de cda)/,
+    /quien(es)? (diezma|diezman|diezmo|ofrenda|ofrendan|ofrendo|dio|dieron|da mas|aporta|aporto)/,
+    /cuant[oa]s? (se )?(recog|recaud|junt|entr|hay en)/,
+    /(ofrenda|ofrendas|diezmo|diezmos)( \w+){0,3} (recog|recaud|junt)/,
+    /(que paso con|que le paso a|por que se fue) (el|la|los|las)? ?(hermano|hermana|pastor|pastora|lider|miembro|familia)/,
+    /(hermano|hermana|miembro|lider|familia)( \w+){0,3} se fue/,
+    /(cuanto|que) (diezma|dio|ofrendo|aporto) /,
+    /(lista|base de datos|nombres|telefonos|datos|correos) (de|con) (los )?(miembros|hermanos|la congregacion|personas|visitantes)/,
+    /(votar|voto|partido|politica|politico|trump|biden|republicano|democrata|elecciones)/,
+    /(chisme|problema interno|problemas internos|pelea|peleas|escandalo|se fue de la iglesia|por que se fue|lo botaron|la botaron|disciplina de)/,
+    /(contrasena|clave|password|codigo de acceso|clave de entrada)/,
+    /(pedidos de oracion de|que pidio|por quien piden|quien pidio oracion)/
+  ];
+  function esSensible(texto) {
+    var n = " " + norm(texto) + " ";
+    return SENSIBLE.some(function (re) { return re.test(n); });
+  }
+  function rSensible(texto) {
+    if (/(votar|voto|partido|politica|politico|trump|biden|republicano|democrata|elecciones)/.test(norm(texto)))
+      return { h: "Como iglesia no damos opiniones de política ni de partidos 🙏 Oramos por nuestras autoridades y por nuestra nación. Si quieres conversar de esto con el pastor, puedes agendar una cita.", a: [A.cita] };
+    return { h: "Esa información es privada y no la comparto 🙏 Cuidamos los datos personales de nuestros pastores, líderes y miembros, y los asuntos internos de la iglesia. Si necesitas hablar con alguien en particular, envía tu mensaje a la iglesia y el equipo de CDA te pone en contacto.", a: [A.preguntar, A.texto, A.correo] };
+  }
+
+  function responder(texto, previo) {
+    if (esSensible(texto)) { var rs = rSensible(texto); rs._id = "sensible"; return rs; }
+    var r0 = responder1(texto);
+    if (r0) return r0;
+    // Seguimiento: "¿y a qué hora?", "¿y dónde?" usan el tema de la pregunta anterior
+    if (previo && palabras(texto).length <= 4) {
+      var r1 = responder1(previo + " " + texto);
+      if (r1) return r1;
+    }
+    return null;
+  }
+  function responder1(texto) {
     var ranking = puntuar(texto), top = ranking[0], dia = diaPedido(texto);
     // Preguntas por un día concreto ("¿hay culto el sábado?", "¿qué hay hoy?")
     var DIA_TEMA = { domingo: [0], instituto: [1], oracion5: [2, 4], miercoles: [3] };
     if (dia) {
       var propio = DIA_TEMA[top.t.id];
-      if (top.s < 3 || /^(horarios|proximo)$/.test(top.t.id) || (propio && propio.indexOf(dia.f.getUTCDay()) < 0) || dia.et) return rDia(dia.f, dia.et);
+      if (top.s < 3 || /^(horarios|proximo)$/.test(top.t.id) || (propio && propio.indexOf(dia.f.getUTCDay()) < 0) || dia.et) { var rd = rDia(dia.f, dia.et); rd._id = "dia"; return rd; }
     }
     if (top.s < 2) return null;
-    var r = top.t.r();
+    var r = top.t.r(); r._id = top.t.id;
     var seg = ranking[1];
     if (seg && seg.s >= 2 && seg.s >= top.s - 1 && seg.t.chip && seg.t.id !== top.t.id) r.mas = seg.t;
     return r;
@@ -445,27 +522,29 @@
       var m = el("div", "cdab-m cdab-bot", r.h);
       if (r.a && r.a.length) {
         var acts = el("div", "cdab-acts");
-        r.a.forEach(function (a) { acts.appendChild(boton(acc(a))); });
+        var vistos = {};
+        r.a.forEach(function (a) { a = acc(a); var key = a.href || a.t; if (vistos[key]) return; vistos[key] = 1; acts.appendChild(boton(a)); });
         m.appendChild(acts);
       }
       log.appendChild(m);
       if (r.chips) chipsInicio();
       else if (r.mas) chips([{ chip: r.mas.chip, r: r.mas.r, id: r.mas.id }]);
       bajar();
-    }, sinPausa ? 0 : 450);
+    }, sinPausa ? 0 : 200);
   }
 
   function preguntar(q, tema) {
     var yo = el("div", "cdab-m cdab-yo"); yo.textContent = q; log.appendChild(yo); bajar();
-    var r = tema ? tema.r() : responder(q);
+    var r = tema ? tema.r() : responder(q, ultimaPregunta);
+    ultimaPregunta = (r && !tema) ? q : (tema ? (tema.chip || "") : "");
     if (!r) {
-      r = { h: "Esa pregunta todavía no la sé responder 🙏 Si quieres, envíala a la iglesia y una persona del equipo de CDA te contesta. También puedes llamarnos al <b>" + TEL + "</b>.", a: [Object.assign({}, A.preguntar, { pre: q }), A.llamar], sinRespuesta: q };
+      r = { h: "Esa pregunta todavía no la sé responder 🙏 Si quieres, envíala a la iglesia y una persona del equipo de CDA te contesta. También puedes enviarnos un mensaje de texto al <b>" + TEL + "</b>.", a: [Object.assign({}, A.preguntar, { pre: q }), A.llamar], sinRespuesta: q };
       r.a[0].pre = q;
       ultimaSinRespuesta = q;
     }
     bot(r);
   }
-  var ultimaSinRespuesta = "";
+  var ultimaSinRespuesta = "", ultimaPregunta = "";
 
   function formulario(tipo, cont) {
     if (cont.querySelector(".cdab-form")) return;
@@ -492,7 +571,7 @@
         bot({ h: esP ? "¡Gracias, " + escapar(name) + "! Recibimos tu pregunta y te respondemos pronto." : "¡Recibimos tu pedido! Estamos orando contigo 🙏" }, true);
       }, function () {
         f.querySelector("button").disabled = false;
-        bot({ h: "No se pudo enviar. Revisa tu conexión o llámanos al <b>" + TEL + "</b>.", a: [A.llamar] }, true);
+        bot({ h: "No se pudo enviar. Revisa tu conexión o envíanos un mensaje de texto al <b>" + TEL + "</b>.", a: [A.llamar] }, true);
       });
     });
     cont.appendChild(f); bajar();

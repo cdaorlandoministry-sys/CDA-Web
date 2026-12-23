@@ -536,7 +536,7 @@ footer .motto{font-weight:800;color:var(--ink)}
           <p>Estudio de la Palabra para toda la congregación. Híbrido: en el templo y por Zoom.</p>
         </article>
       </div>
-      <div class="where"><span><b>Dirección:</b> 9227 2nd Avenue, Orlando, FL 32824</span><span><b>Teléfono:</b> (321) 315-1506</span></div>
+      <div class="where"><span><b>Dirección:</b> 9227 2nd Avenue, Orlando, FL 32824</span><span><b>Mensajes de texto:</b> (321) 315-1506</span></div>
       <div class="events" id="eventos">
         <span class="eyebrow">Próximos eventos</span>
         <article class="event" data-hasta="2026-11-26T23:59:00-05:00">
@@ -672,7 +672,7 @@ footer .motto{font-weight:800;color:var(--ink)}
         <span class="eyebrow">Oración y preguntas</span>
         <h2>¿Cómo podemos orar por ti?</h2>
         <p class="lead">Déjanos tu pedido de oración o tu pregunta. Lo recibe el equipo pastoral de CDA.</p>
-        <p>Si prefieres hablar con alguien, llámanos o escríbenos al (321) 315-1506.</p>
+        <p>Si prefieres hablar con alguien, envíanos un mensaje de texto al (321) 315-1506 (solo mensajes de texto).</p>
       </div>
       <form class="pform reveal" id="pForm" novalidate>
         <div class="seg" role="radiogroup" aria-label="Qué quieres enviar">
@@ -828,10 +828,10 @@ footer .motto{font-weight:800;color:var(--ink)}
 <div class="fab" id="fab">
   <div class="fab-panel" id="fabPanel" role="dialog" aria-labelledby="fabTitle" hidden>
     <h3 id="fabTitle">¿Tienes una pregunta?</h3>
-    <p>Escríbenos o llámanos. Te respondemos con gusto.</p>
+    <p>Escríbenos o envíanos un mensaje de texto. Te respondemos con gusto.</p>
     <a href="#oracion" class="to-form"><span class="ic" style="background:#f0643c">🙏</span><div>Pedir oración o preguntar<small>Formulario aquí en la página</small></div></a>
     <a href="sms:+13213151506"><span class="ic" style="background:#2e7d32">✉</span><div>Enviar mensaje de texto<small>(321) 315-1506</small></div></a>
-    <a href="tel:+13213151506"><span class="ic" style="background:#455a64">☎</span><div>Llamar<small>(321) 315-1506</small></div></a>
+    
     <a href="mailto:cdaorlandoministry@gmail.com?subject=Pregunta%20desde%20la%20p%C3%A1gina%20web"><span class="ic" style="background:#8a6a00">@</span><div>Enviar un correo<small>cdaorlandoministry@gmail.com</small></div></a>
     <a href="https://ig.me/m/cdaministry" target="_blank" rel="noopener"><span class="ic" style="background:#b8327a">IG</span><div>Mensaje por Instagram<small>@cdaministry</small></div></a>
     <a href="https://www.facebook.com/share/18eT1Du1uz/" target="_blank" rel="noopener"><span class="ic" style="background:#1d5bd6">f</span><div>Escríbenos en Facebook<small>Página de CDA</small></div></a>
@@ -955,7 +955,7 @@ footer .motto{font-weight:800;color:var(--ink)}
     ps.disabled=true;ps.textContent='Enviando…';
     fetch(HOJA,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)})
       .then(function(){pf.reset();syncTipo();pm.className='msg ok';pm.textContent=t==='pregunta'?'¡Gracias! Recibimos tu pregunta y te responderemos pronto.':'¡Gracias! Recibimos tu pedido y estaremos orando por ti.'})
-      .catch(function(){pm.className='msg err';pm.textContent='No se pudo enviar. Revisa tu conexión o llámanos al (321) 315-1506.'})
+      .catch(function(){pm.className='msg err';pm.textContent='No se pudo enviar. Revisa tu conexión o envíanos un mensaje de texto al (321) 315-1506.'})
       .then(function(){ps.disabled=false;ps.textContent='Enviar'});
   });
 
@@ -1014,7 +1014,7 @@ footer .motto{font-weight:800;color:var(--ink)}
       vs.disabled=true;vs.textContent='Enviando…';
       fetch(HOJA,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({tipo:'pregunta',name:name,contact:vf.elements.contact.value.trim(),text:txt,origen:'web-visita'})})
         .then(function(){vf.reset();cnt={ad:1,ni:0};document.getElementById('c-ad').textContent=1;document.getElementById('c-ni').textContent=0;vm.className='msg ok';vm.textContent='¡Gracias, '+name.split(' ')[0]+'! Te esperamos el '+sel.value.toLowerCase()+' a las 12:00 pm.'})
-        .catch(function(){vm.className='msg err';vm.textContent='No se pudo enviar. Revisa tu conexión o llámanos al (321) 315-1506.'})
+        .catch(function(){vm.className='msg err';vm.textContent='No se pudo enviar. Revisa tu conexión o envíanos un mensaje de texto al (321) 315-1506.'})
         .then(function(){vs.disabled=false;vs.textContent='Avisar que vengo'});
     });
   })();
