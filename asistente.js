@@ -383,7 +383,7 @@
     wrap = el("div", "cdab-wrap"); wrap.hidden = true;
     wrap.setAttribute("role", "dialog"); wrap.setAttribute("aria-modal", "true"); wrap.setAttribute("aria-labelledby", "cdabT");
     wrap.innerHTML =
-      '<div class="cdab-head"><div class="cdab-av" aria-hidden="true">A</div><div class="cdab-tt"><b id="cdabT">' + NOMBRE + '</b><small>Asistente virtual de CDA</small></div>' +
+      '<div class="cdab-head"><div class="cdab-av" aria-hidden="true"><img src="/alfa.svg?v=1" alt="" width="40" height="40" style="width:92%;height:92%;display:block"></div><div class="cdab-tt"><b id="cdabT">' + NOMBRE + '</b><small>Asistente virtual de CDA</small></div>' +
       '<button class="cdab-x" type="button" aria-label="Cerrar asistente">×</button></div>' +
       '<div class="cdab-log" role="log" aria-live="polite"></div>' +
       '<div class="cdab-note">Soy un asistente automático: respondo con información pública de CDA.</div>' +
@@ -542,7 +542,7 @@
     var n = primerNombre();
     var b = el("div", "cdab-hi");
     b.setAttribute("role", "status");
-    b.innerHTML = '<div class="cdab-av" aria-hidden="true">A</div><div>' + saludoHora() + (n ? ", " + escapar(n) : "") + '! Soy <b>' + NOMBRE + '</b>, el asistente virtual de CDA. ¿Te ayudo en algo?<br><button type="button" class="si">Hablemos</button></div><button type="button" class="no" aria-label="Cerrar saludo">×</button>';
+    b.innerHTML = '<div class="cdab-av" aria-hidden="true"><img src="/alfa.svg?v=1" alt="" width="40" height="40" style="width:92%;height:92%;display:block"></div><div>' + saludoHora() + (n ? ", " + escapar(n) : "") + '! Soy <b>' + NOMBRE + '</b>, el asistente virtual de CDA. ¿Te ayudo en algo?<br><button type="button" class="si">Hablemos</button></div><button type="button" class="no" aria-label="Cerrar saludo">×</button>';
     function quitar() { if (b.parentNode) b.remove(); }
     b.querySelector(".si").addEventListener("click", function () { quitar(); abrir(); });
     b.querySelector(".no").addEventListener("click", quitar);
