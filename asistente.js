@@ -1,4 +1,4 @@
-/* Nexo, el asistente virtual de CDA: responde preguntas al instante con información oficial de CDA Casa del Alfarero.
+/* Alfa, el asistente virtual de CDA: responde preguntas al instante con información oficial de CDA Casa del Alfarero.
    Gratis y sin servidor: todo corre en el navegador con respuestas preparadas.
    El MISMO archivo va en la web (cdaministry.org) y en la app (app.cdaministry.org).
    Configuración (antes de cargar este archivo):
@@ -22,7 +22,7 @@
   var CITA = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ3XdiZ4Gpck4za2HxzRnJJLzhEE5i2UcFqQXtQ54cqjdw5QikseNaf2wcPoY4D20Ffa-9sT3aAE";
   var CTS = "ctscdaorlando@gmail.com";
   var APPSTORE = "https://apps.apple.com/app/cda-casa-del-alfarero/id6843484651";
-  var NOMBRE = "Nexo"; // nombre escogido por Octavio (22-dic-2026): conecta a la gente con la iglesia
+  var NOMBRE = "Alfa"; // nombre escogido por Octavio (22-dic-2026)
 
   // Reuniones fijas (hora de Orlando). d: 0 = domingo
   var FIJOS = [
@@ -231,8 +231,8 @@
       r: function () { return { h: "Somos <b>CDA Casa del Alfarero</b>, una iglesia hispana de la <b>Iglesia de Dios</b>, Región Sureste Hispana, con más de diez años en Orlando. Somos una familia de muchas naciones. Nuestro lema: <i>“Transformados en las manos del Alfarero”</i> (Proyecto Vasijas Nuevas), inspirado en Jeremías 18:3-4.", a: [A.visita] }; } },
     { id: "pastoral", k: { bautismo: 3, bautizar: 3, bautizarme: 3, bautizo: 3, boda: 3, casarme: 3, casar: 2, membresia: 3, miembro: 2.5, presentacion: 2, "presentar a mi": 3, funeral: 3, dedicar: 2, consejeria: 1 },
       r: function () { return { h: "Para eso lo mejor es hablar directamente con el pastor. Agenda una cita y él te orienta sobre los pasos. Si quieres ser miembro, también puedes llenar tu perfil en la app.", a: [A.cita, A.perfil, A.llamar] }; } },
-    { id: "bot", k: { "quien eres": 4, "como te llamas": 4, "tu nombre": 3, nexo: 4, asistente: 2, robot: 3, "eres humano": 4, "eres real": 4, "eres una persona": 4, ia: 2, "inteligencia artificial": 4, chatbot: 3 },
-      r: function () { return { h: "Me llamo <b>" + NOMBRE + "</b> 😊 Soy el asistente virtual de CDA Casa del Alfarero. Un nexo es lo que une: mi trabajo es conectarte con la iglesia. No soy una persona: respondo con la información pública de CDA. Si necesitas a alguien del equipo, te pongo en contacto.", a: [A.preguntar, A.llamar], chips: true }; } },
+    { id: "bot", k: { "quien eres": 4, "como te llamas": 4, "tu nombre": 3, alfa: 4, alpha: 4, alfha: 4, asistente: 2, robot: 3, "eres humano": 4, "eres real": 4, "eres una persona": 4, ia: 2, "inteligencia artificial": 4, chatbot: 3 },
+      r: function () { return { h: "Me llamo <b>" + NOMBRE + "</b> 😊 Soy el asistente virtual de CDA Casa del Alfarero. Mi trabajo es ayudarte a conocer la iglesia y conectarte con ella. No soy una persona: respondo con la información pública de CDA. Si necesitas a alguien del equipo, te pongo en contacto.", a: [A.preguntar, A.llamar], chips: true }; } },
     { id: "adios", k: { adios: 3, chao: 3, bye: 3, "hasta luego": 4, "nos vemos": 4, "buenas noches": 1 },
       r: function () { return { h: "¡Dios te bendiga! Aquí estaré cuando me necesites. Te esperamos el <b>domingo a las 12:00 pm</b> 🙌" }; } },
     { id: "jesus", chip: "Quiero conocer a Jesús", k: { jesus: 3, cristo: 3, salvacion: 4, salvo: 3, "conocer a jesus": 5, "aceptar a cristo": 5, convertirme: 4, "nacer de nuevo": 4, perdon: 3, pecado: 3, "como ser cristiano": 5, fe: 1.5, creer: 2, "empezar de nuevo": 4 },
@@ -383,7 +383,7 @@
     wrap = el("div", "cdab-wrap"); wrap.hidden = true;
     wrap.setAttribute("role", "dialog"); wrap.setAttribute("aria-modal", "true"); wrap.setAttribute("aria-labelledby", "cdabT");
     wrap.innerHTML =
-      '<div class="cdab-head"><div class="cdab-av" aria-hidden="true">N</div><div class="cdab-tt"><b id="cdabT">' + NOMBRE + '</b><small>Asistente virtual de CDA</small></div>' +
+      '<div class="cdab-head"><div class="cdab-av" aria-hidden="true">A</div><div class="cdab-tt"><b id="cdabT">' + NOMBRE + '</b><small>Asistente virtual de CDA</small></div>' +
       '<button class="cdab-x" type="button" aria-label="Cerrar asistente">×</button></div>' +
       '<div class="cdab-log" role="log" aria-live="polite"></div>' +
       '<div class="cdab-note">Soy un asistente automático: respondo con información pública de CDA.</div>' +
@@ -530,7 +530,7 @@
   function bienvenida() {
     if (!APP || abierto) return;
     var hoy = ymd(ahoraOrlando().fecha);
-    try { if (localStorage.getItem("cda-bienvenida") === hoy) return; localStorage.setItem("cda-bienvenida", hoy); } catch (e) {}
+    try { if (localStorage.getItem("cda-bienvenida-alfa") === hoy) return; localStorage.setItem("cda-bienvenida-alfa", hoy); } catch (e) {}
     var st = document.createElement("style");
     st.textContent = ".cdab-hi{position:fixed;z-index:8;right:max(16px,calc(50% - 224px));bottom:calc(146px + env(safe-area-inset-bottom,0px));max-width:min(300px,calc(100vw - 32px));background:#fff;color:#06153d;border:1.5px solid #d6a842;border-radius:18px 18px 6px 18px;box-shadow:0 14px 36px rgba(23,32,64,.22);padding:14px 40px 14px 14px;display:flex;gap:10px;align-items:flex-start;font-family:var(--body,Inter,system-ui,sans-serif);font-size:.95rem;line-height:1.4;animation:cdab-in .35s ease-out}" +
       ".cdab-hi .cdab-av{width:36px;height:36px;font-size:.95rem}.cdab-hi b{font-family:var(--display,Montserrat,system-ui,sans-serif)}" +
@@ -542,7 +542,7 @@
     var n = primerNombre();
     var b = el("div", "cdab-hi");
     b.setAttribute("role", "status");
-    b.innerHTML = '<div class="cdab-av" aria-hidden="true">N</div><div>' + saludoHora() + (n ? ", " + escapar(n) : "") + '! Soy <b>' + NOMBRE + '</b>, el asistente virtual de CDA. ¿Te ayudo en algo?<br><button type="button" class="si">Hablemos</button></div><button type="button" class="no" aria-label="Cerrar saludo">×</button>';
+    b.innerHTML = '<div class="cdab-av" aria-hidden="true">A</div><div>' + saludoHora() + (n ? ", " + escapar(n) : "") + '! Soy <b>' + NOMBRE + '</b>, el asistente virtual de CDA. ¿Te ayudo en algo?<br><button type="button" class="si">Hablemos</button></div><button type="button" class="no" aria-label="Cerrar saludo">×</button>';
     function quitar() { if (b.parentNode) b.remove(); }
     b.querySelector(".si").addEventListener("click", function () { quitar(); abrir(); });
     b.querySelector(".no").addEventListener("click", quitar);
