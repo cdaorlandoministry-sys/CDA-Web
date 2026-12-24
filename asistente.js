@@ -605,13 +605,13 @@
     try { var p = JSON.parse(localStorage.getItem("cda-perfil") || "null"); var n = p && p.fullName ? String(p.fullName).trim().split(/\s+/)[0] : ""; return n.length > 1 && n.length < 25 ? n : ""; } catch (e) { return ""; }
   }
 
-  // Bienvenida cada vez que se abre la app: una burbujita junto al botón de Alfa
+  // Bienvenida cada vez que se abre la app: burbujita arriba, debajo del encabezado, para no tapar la foto de los pastores
   function bienvenida() {
     if (!APP || abierto) return;
     var hoy = ymd(ahoraOrlando().fecha);
     try { if (sessionStorage.getItem("cda-bienvenida-alfa")) return; sessionStorage.setItem("cda-bienvenida-alfa", hoy); } catch (e) {}
     var st = document.createElement("style");
-    st.textContent = ".cdab-hi{position:fixed;z-index:8;right:max(16px,calc(50% - 224px));bottom:calc(146px + env(safe-area-inset-bottom,0px));max-width:min(300px,calc(100vw - 32px));background:#fff;color:#06153d;border:1.5px solid #d6a842;border-radius:18px 18px 6px 18px;box-shadow:0 14px 36px rgba(23,32,64,.22);padding:14px 40px 14px 14px;display:flex;gap:10px;align-items:flex-start;font-family:var(--body,Inter,system-ui,sans-serif);font-size:.95rem;line-height:1.4;animation:cdab-in .35s ease-out}" +
+    st.textContent = ".cdab-hi{position:fixed;z-index:8;right:max(16px,calc(50% - 224px));top:calc(78px + env(safe-area-inset-top,0px));bottom:auto;max-width:min(300px,calc(100vw - 32px));background:#fff;color:#06153d;border:1.5px solid #d6a842;border-radius:18px 6px 18px 18px;box-shadow:0 14px 36px rgba(23,32,64,.22);padding:14px 40px 14px 14px;display:flex;gap:10px;align-items:flex-start;font-family:var(--body,Inter,system-ui,sans-serif);font-size:.95rem;line-height:1.4;animation:cdab-in .35s ease-out}" +
       ".cdab-hi .cdab-av{width:36px;height:36px;font-size:.95rem}.cdab-hi b{font-family:var(--display,Montserrat,system-ui,sans-serif)}" +
       ".cdab-hi .si{all:unset;cursor:pointer;display:inline-block;margin-top:8px;background:#0f3185;color:#fff;font-weight:700;font-size:.85rem;padding:7px 14px;border-radius:999px}" +
       ".cdab-hi .no{all:unset;cursor:pointer;position:absolute;top:6px;right:8px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;color:#5a6072;font-size:20px}" +
