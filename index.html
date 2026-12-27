@@ -873,6 +873,10 @@ footer .motto{font-weight:800;color:var(--ink)}
           <p>También puedes entregar tu diezmo u ofrenda durante el culto dominical.</p>
         </div>
       </div>
+      <div class="gcard gr-abrir" style="margin-top:16px;align-items:center">
+        <p>¿Ya enviaste tu diezmo u ofrenda? Tenemos un mensaje para ti.</p>
+        <button type="button" class="btn" id="graciasBtn">Ya envié mi ofrenda</button>
+      </div>
       <p class="verse-sm">“Cada uno dé como propuso en su corazón: no con tristeza, ni por necesidad, porque Dios ama al dador alegre.” 2 Corintios 9:7</p>
     </div>
   </section>
@@ -1239,6 +1243,49 @@ a:focus-visible,button:focus-visible{outline-color:var(--az-600)}
 function chk(){fab.classList.remove("fab-mini");fab.parentNode.classList.remove("fab-mini-wrap");var f=fab.getBoundingClientRect(),i=img.getBoundingClientRect(),top=i.top+i.height*.05,bot=i.top+i.height*.62;
 if(f.bottom>top&&f.top<bot&&f.right>i.left&&f.left<i.right){fab.classList.add("fab-mini");fab.parentNode.classList.add("fab-mini-wrap")}}
 var t;function q(){cancelAnimationFrame(t);t=requestAnimationFrame(chk)}addEventListener("scroll",q,{passive:true});addEventListener("resize",q);addEventListener("load",q);setTimeout(chk,400)})();
+</script>
+<style id="gracias-ofrenda">
+.gr-abrir{text-align:center}
+.gr-abrir p{margin:0 0 12px}
+#graciasDlg{border:0;padding:0;margin:auto;width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;border-radius:22px;background:var(--azul-grad);color:#fff;box-shadow:0 24px 60px rgba(6,21,61,.5)}
+#graciasDlg::backdrop{background:rgba(6,21,61,.65)}
+#graciasDlg .gr-in{padding:30px 24px 24px;text-align:center;border-top:6px solid #d6a842}
+#graciasDlg svg{width:52px;height:52px;fill:var(--oro-claro)}
+#graciasDlg h2{color:#fff;margin:10px 0 12px;font-size:1.5rem;overflow-wrap:anywhere}
+#graciasDlg p{color:rgba(255,255,255,.94);margin:0 0 14px;line-height:1.55;font-size:1rem}
+#graciasDlg .gr-verso{color:var(--oro-claro);font-style:italic}
+#graciasDlg .gr-firma{font-weight:600}
+#graciasDlg button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:13px 32px;min-height:46px;cursor:pointer;background:var(--oro-grad);color:#06153d}
+</style>
+<dialog id="graciasDlg" aria-labelledby="graciasTit"><div class="gr-in">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.4-9.3-9A5.4 5.4 0 0 1 12 6.6 5.4 5.4 0 0 1 21.3 12C19 16.6 12 21 12 21z"/></svg>
+  <h2 id="graciasTit">¡Gracias!</h2>
+  <p id="graciasTxt"></p>
+  <p class="gr-verso" id="graciasVerso"></p>
+  <p class="gr-firma">Con cariño, Pastores Octavio Guillén y Andrea Orellana<br>CDA Casa del Alfarero</p>
+  <button type="button" id="graciasCerrar">Amén</button>
+</div></dialog>
+<script>
+// Mensaje de gracias al tocar "Ya envié mi ofrenda". No guarda ni envía ningún dato.
+(function(){
+  var MENSAJES=[
+    ["Tu ofrenda es una semilla de amor. Gracias por sembrar en la obra de Dios y ser parte de lo que Él está haciendo en CDA. Oramos para que el Señor bendiga tu vida, tu casa y tu familia.","“Dios ama al dador alegre.” 2 Corintios 9:7"],
+    ["Gracias por honrar a Dios con lo que Él ha puesto en tus manos. Tu generosidad ayuda a que más familias conozcan a Jesús. Eres una bendición para esta casa.","“Honra a Jehová con tus bienes, y con las primicias de todos tus frutos.” Proverbios 3:9"],
+    ["Gracias por dar con un corazón dispuesto. Lo que haces por amor al Señor tiene valor delante de Él. Pedimos que nunca falte Su paz ni Su provisión en tu hogar.","“Mi Dios, pues, suplirá todo lo que os falta conforme a sus riquezas en gloria en Cristo Jesús.” Filipenses 4:19"]
+  ];
+  var d=document.getElementById("graciasDlg"),b=document.getElementById("graciasBtn"),n=Math.floor(Math.random()*MENSAJES.length);
+  b.addEventListener("click",function(){
+    var nombre="";
+    var m=MENSAJES[n++%MENSAJES.length];
+    document.getElementById("graciasTit").textContent=nombre?"¡Gracias, "+nombre+"!":"¡Gracias de corazón!";
+    document.getElementById("graciasTxt").textContent=m[0];
+    document.getElementById("graciasVerso").textContent=m[1];
+    if(d.showModal)d.showModal();else d.setAttribute("open","");
+  });
+  function cerrar(){if(d.close)d.close();else d.removeAttribute("open")}
+  document.getElementById("graciasCerrar").addEventListener("click",cerrar);
+  d.addEventListener("click",function(e){if(e.target===d)cerrar()});
+})();
 </script>
 </body>
 </html>
